@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蘇子翔｜跨組織專案統籌 / 品牌行銷專案負責人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E8;
+    --paper-raised:#FBF9F4;
+    --ink:#17181C;
+    --ink-soft:#54575F;
+    --line:#DBD5C6;
+    --line-strong:#B9B29E;
+    --accent:#B3431C;      /* 策展／企劃：朱印紅 */
+    --accent-tint:#EAD9CC;
+  }
+  [data-track="marketing"]{
+    --accent:#1F4E63;      /* 行銷／公關：藍圖藍印 */
+    --accent-tint:#D6E1E4;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Zen Kaku Gothic New','Noto Sans TC',sans-serif;
+    line-height:1.85; font-size:15.5px;
+  }
+  ::selection{ background:var(--accent-tint); color:var(--ink); }
+  h1,h2,h3,.mincho{ font-family:'Shippori Mincho',serif; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .grotesk{ font-family:'Space Grotesk',sans-serif; }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+  .wrap{ max-width:900px; margin:0 auto; padding:0 30px; }
+
+  /* ---- blueprint grid backdrop (very subtle) ---- */
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:38px 38px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.5), transparent 85%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.5), transparent 85%);
+    opacity:.35;
+  }
+
+  /* ---- top bar ---- */
+  .topbar{ position:sticky; top:0; z-index:40; background:rgba(243,240,232,.9); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .topbar-inner{ max-width:900px; margin:0 auto; padding:14px 30px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:15px; letter-spacing:.06em; }
+  .brand span{ color:var(--ink-soft); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; margin-left:8px;}
+
+  /* ---- stamp / track switch (signature element) ---- */
+  .stamp-switch{ display:flex; align-items:center; gap:14px; }
+  .stamp{
+    --sz:76px; width:var(--sz); height:var(--sz); border-radius:50%;
+    border:1.6px solid var(--accent); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    cursor:pointer; background:transparent; position:relative;
+    font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; letter-spacing:.02em;
+    transform:rotate(-8deg); transition:color .35s ease, border-color .35s ease, transform .2s ease;
+    padding:6px; line-height:1.3;
+  }
+  .stamp:hover{ transform:rotate(-4deg) scale(1.04); }
+  .stamp::before{
+    content:""; position:absolute; inset:6px; border:1px dashed var(--accent); border-radius:50%; opacity:.55;
+  }
+  .stamp small{ display:block; font-size:6.5px; opacity:.75; margin-top:2px; letter-spacing:.01em; }
+  .switch-hint{ font-size:11px; color:var(--ink-soft); font-family:'JetBrains Mono',monospace; }
+
+  /* ---- click-me pulse ring, shown until the visitor discovers the toggle works ---- */
+  .stamp::after{
+    content:""; position:absolute; inset:-7px; border-radius:50%; border:1.5px solid currentColor;
+    opacity:0; pointer-events:none;
+    animation: stamp-ring 2.6s ease-out infinite;
+  }
+  .stamp.discovered::after{ animation:none; opacity:0; content:none; }
+  @keyframes stamp-ring{
+    0%   { transform:scale(.86); opacity:.6; }
+    70%  { transform:scale(1.28); opacity:0; }
+    100% { transform:scale(1.28); opacity:0; }
+  }
+
+  /* ---- hero ---- */
+  .hero{ padding:60px 0 20px; position:relative; }
+  .tick-label{
+    display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:22px; text-transform:uppercase;
+  }
+  .tick-label::before{ content:""; width:26px; height:1px; background:var(--ink-soft); }
+
+  .hero-grid{ display:grid; grid-template-columns:1fr 168px; gap:36px; align-items:start; }
+  @media (max-width:640px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .portrait-frame{ border:1px solid var(--line-strong); padding:6px; background:var(--paper-raised); }
+  .portrait-frame img{ display:block; width:100%; height:auto; }
+  .portrait-cap{ font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--ink-soft); margin-top:8px; display:flex; justify-content:space-between; }
+
+  h1{ font-size:clamp(28px,4.6vw,40px); font-weight:800; line-height:1.35; margin:0 0 14px; }
+  h1 .role{ color:var(--accent); transition:color .35s ease; }
+  p.lede{ font-size:15.5px; color:var(--ink-soft); max-width:600px; margin:0 0 22px; }
+
+  .quote{
+    padding:16px 0 16px 20px; border-left:2px solid var(--accent); transition:border-color .35s ease;
+    font-family:'Shippori Mincho',serif; font-size:15.5px; color:var(--ink); max-width:600px;
+  }
+  .meta-row{ display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:24px; font-size:12.5px; color:var(--ink-soft); font-family:'JetBrains Mono',monospace; }
+
+  /* ---- stats: dimension-line style ---- */
+  .stats{ margin:44px 0 4px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:26px 0; display:grid; grid-template-columns:repeat(4,1fr); gap:26px 22px; }
+  @media (max-width:680px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+  .stat .stat-top{ display:flex; align-items:baseline; gap:8px; flex-wrap:nowrap; min-width:0; }
+  .stat.reverse .stat-top{ flex-direction:row-reverse; justify-content:flex-end; }
+  .stat .stat-num{ font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2.6vw,27px); font-weight:700; color:var(--accent); transition:color .35s ease; line-height:1.1; white-space:nowrap; flex:0 0 auto; }
+  .stat .stat-name{ font-size:11.5px; font-weight:700; color:var(--ink); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .stat .stat-ruler{ height:6px; border-left:1px solid var(--line-strong); border-right:1px solid var(--line-strong); margin:10px 0 8px; position:relative; }
+  .stat .stat-ruler::after{ content:""; position:absolute; left:0; right:0; top:2px; height:1px; background:var(--line-strong); }
+  .stat .stat-desc{ font-size:11.5px; color:var(--ink-soft); line-height:1.65; margin:0; }
+
+  /* ---- section headers ---- */
+  section.block{ padding:54px 0 8px; border-top:1px solid var(--line); }
+  section.block:first-of-type{ border-top:none; }
+  .block-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; }
+  .block-head .num{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); font-weight:600; transition:color .35s ease; }
+  .block-head h2{ font-size:21px; margin:0; font-weight:700; }
+  .block-sub{ color:var(--ink-soft); font-size:13.5px; margin:0 0 30px; }
+
+  .tier-label{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin:32px 0 14px; display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; }
+  .tier-label::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  /* ---- cards ---- */
+  .card{ background:var(--paper-raised); border:1px solid var(--line); padding:26px 28px; margin-bottom:14px; }
+  .card.deep{ border-left:2px solid var(--accent); transition:border-color .35s ease; }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .card h3{ font-size:16.5px; margin:0; font-weight:700; }
+  .card .period{ font-size:11.5px; color:var(--ink-soft); white-space:nowrap; font-family:'JetBrains Mono',monospace; }
+  .card .scope{ font-size:13px; color:var(--ink-soft); margin:9px 0 14px; padding-left:12px; border-left:2px solid var(--line-strong); }
+  .card .body-text{ font-size:14px; color:var(--ink-soft); }
+  .card .body-text strong{ color:var(--ink); font-weight:700; }
+  .card .result{ margin-top:14px; padding-top:14px; border-top:1px dashed var(--line-strong); font-size:13.5px; }
+  .card .result .tag{ color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; margin-right:8px; transition:color .35s ease; }
+
+  .card-photo{ margin-top:16px; }
+  .card-photo .frame{ border:1px solid var(--line-strong); padding:5px; background:var(--paper); }
+  .card-photo img{ display:block; width:100%; height:auto; }
+  .card-photo .cap{ font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--ink-soft); margin-top:6px; display:flex; justify-content:space-between; }
+  /* lower-source-resolution photos (extracted from the original portfolio PDF): cap display
+     width instead of stretching to full card width, so less browser upscaling is visible */
+  .card-photo.compact{ max-width:600px; }
+  .card-photo.compact .cap{ max-width:600px; }
+
+  details.card{ padding:0; }
+  details.card summary{ list-style:none; cursor:pointer; padding:20px 28px 16px; display:flex; flex-direction:column; gap:12px; }
+  details.card summary::-webkit-details-marker{ display:none; }
+  details.card .summary-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  details.card summary h3{ font-size:15px; margin:0; }
+  details.card .expand-indicator{ font-size:11px; color:var(--accent); font-family:'JetBrains Mono',monospace; font-weight:600; white-space:nowrap; transition:color .35s ease; align-self:flex-start; }
+  details.card .expand-indicator::after{ content:"+ 展開"; }
+  details.card[open] .expand-indicator::after{ content:"– 收合"; }
+  details.card .details-inner{ padding:0 28px 22px; }
+  details.card .scope{ margin-top:-2px; }
+
+  .brief-line{ display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid var(--line); font-size:13.5px; flex-wrap:wrap; }
+  .brief-line:last-child{ border-bottom:none; }
+  .brief-line .role{ color:var(--ink-soft); font-size:12.5px; }
+
+  .skill-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:8px; }
+  .skill-card{ padding:18px; background:var(--paper-raised); }
+  .skill-card h4{ margin:0 0 8px; font-size:13.5px; font-family:'Shippori Mincho',serif; }
+  .skill-card p{ margin:0; font-size:12.5px; color:var(--ink-soft); }
+  @media (max-width:680px){ .skill-grid{ grid-template-columns:1fr; } }
+
+  footer{ padding:48px 0 70px; border-top:1px solid var(--line); margin-top:36px; }
+  .foot-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:30px; font-size:13px; color:var(--ink-soft); }
+  .foot-grid h4{ font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink); margin:0 0 10px; font-family:'JetBrains Mono',monospace; }
+  @media (max-width:680px){ .foot-grid{ grid-template-columns:1fr; } }
+
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body data-track="curation">
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">蘇子翔<span>SU TZU-HSIANG</span></div>
+    <div class="stamp-switch">
+      <span class="switch-hint" data-copy="curation-hint">目前檢視｜策展企劃視角．點圖章切換</span>
+      <span class="switch-hint" data-copy="marketing-hint" hidden>目前檢視｜行銷公關視角．點圖章切換</span>
+      <button type="button" class="stamp" id="stampBtn" aria-label="切換履歷版本"></button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="tick-label">國立高雄科技大學文化創意產業學系碩士休學中 ／ 5-6年跨域工作經驗</div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 data-copy="curation-h1">跨組織專案統籌<br><span class="role">／體驗設計主管</span></h1>
+        <h1 data-copy="marketing-h1" hidden>品牌行銷專案負責人<br><span class="role">／社群傳播統籌</span></h1>
+
+        <p class="lede" data-copy="curation-lede">從機械跨到行銷、再走到文化與設計的跨域人。5-6年間累積帶領跨校、跨機構團隊執行年度型專案的統籌經驗，專長是把艱深議題轉譯成可被體驗與討論的形式，並具備從品牌策略、資源整合到現場管理、經費核銷的完整專案掌控力。</p>
+        <p class="lede" data-copy="marketing-lede" hidden>從機械跨到行銷、再走到文化與設計的跨域人。擅長在零預算或低預算條件下，透過社群操作、KOL合作與異業串聯，把議題與品牌轉譯成具體傳播成效，同時具備帶領行銷團隊、對外代表機構溝通、政府補助案撰寫的完整實戰經驗。</p>
+
+        <div class="quote" data-copy="curation-quote">「想成為一個能用體驗設計創造影響力的人。」練就研究→轉譯→體驗化的整合能力，也在統籌越來越大型的跨組織專案中，練出帶人與扛決策的肌肉。</div>
+        <div class="quote" data-copy="marketing-quote" hidden>「想成為一個能用體驗設計創造影響力的人。」把這句話落實在每一次零預算也要打出聲量的行銷戰役裡，也在對外溝通中，練出代表機構發言、談資源的能力。</div>
+
+        <div class="meta-row">
+          <span>TAINAN, TW</span><span>golfyxiang@gmail.com</span><span>0930-539-566</span><span>LINE : szx_0204</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="portrait-frame"><img src="images/photo1.jpg" alt="蘇子翔"></div>
+        <div class="portrait-cap"><span>FIG. 00</span><span>PORTRAIT</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" data-copy="curation-stats">
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">39</span><span class="stat-name">TEDxNKUST帶領人數</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">橫跨講者開發、視覺設計、宣傳社群、活動執行四大部門，親自參與細節督導與決策，而非僅止於高層掛名策展。</p>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">12,784</span><span class="stat-name">芳宅特展到訪人次</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">與夥伴兩人共同扛下場域營運重整，於零預算限制下創下該場域開館以來單檔展期最高人流紀錄，同步完成標案文案與經費核銷。</p>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">3 年</span><span class="stat-name">TEDx策展資歷</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">自2023年TEDxAnping起，歷經TEDxTainan、TEDxTainan Live，至2025年獨立主導TEDxNKUST總策展，統籌範疇逐年擴大。</p>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">8 場</span><span class="stat-name">主導策展／顧問專案</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">自2023年起，累計主導或共同策展TEDx年會、場域營運、競賽提案與教育推廣等8場年度型專案，統籌範疇逐年擴大。</p>
+    </div>
+  </div>
+  <div class="stats" data-copy="marketing-stats" hidden>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">30萬</span><span class="stat-name">社群曝光人次</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">芳宅運河百年紀念展於零行銷預算條件下，透過加辦市集、邀約在地KOL與多平台社群操作，達成的累積社群曝光人次。</p>
+    </div>
+    <div class="stat reverse">
+      <div class="stat-top"><span class="stat-name">IG追蹤成長幅度</span><span class="stat-num">+2,975%</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">小石PAPA走聖誕活動期間，透過IG濾鏡關卡、兩波抽獎與限時動態操作，帶動帳號追蹤人數在活動期間內大幅成長。</p>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">34,351</span><span class="stat-name">TEDxTainan Live曝光</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">統籌24人執行團隊完成社群操作與異業合作洽談，單場活動FB總曝光人次數據，為投稿2024 YSP希望大會之佐證。</p>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-num">406 人</span><span class="stat-name">小石PAPA走參與人數</span></div>
+      <div class="stat-ruler"></div>
+      <p class="stat-desc">小石PAPA走聖誕活動兩校區合計吸引406人參與，是所有行銷案例中單場活動實際到場人數最高的一次。</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><span class="num">§01</span><h2>工作經歷</h2></div>
+    <p class="block-sub">依統籌範疇與案例份量分層呈現——重點案例完整展開，其餘可展開查看細節。</p>
+
+    <!-- ===== CURATION TRACK ===== -->
+    <div data-copy="curation-exp">
+
+      <div class="tier-label">重點案例</div>
+
+      <div class="card deep">
+        <div class="card-top"><h3>2025 TEDxNKUST｜總策展人</h3><span class="period">2024/12 – 2026/01</span></div>
+        <div class="scope">帶領 39 人團隊，橫跨講者、宣傳、設計、活動執行各部門親自參與督導</div>
+        <div class="body-text">制定年度主題「Immersion 沉浸」，聚焦職涯探索、自我成長與人生選擇三大子題；主導講者開發邀請、品牌識別重塑與跨校內外資源整合，橫跨學校行政體系與外部贊助單位協調預算與場地；規劃多項互動展區與沉浸式體驗，包含 TEDxNKUST Live 2025「Humanity Reimagined」的 AI 劇情海龜湯、AI 猜圖等互動設計；從講者培訓、視覺設計把關到活動當天流程調度，親自參與各部門執行細節，而非僅止於高層決策與掛名統籌。</div>
+        <div class="result"><span class="tag">成果</span>社群瀏覽逾 <strong>12.3 萬次</strong>，觸及 6,704 人；170 個名額全數額滿；年會現場 97 位參與者共同交流。</div>
+        <div class="card-photo"><div class="frame"><img src="images/photo2.jpg" alt="TEDxNKUST年度大會團隊成員合照"></div><div class="cap"><span>FIG. 01</span><span>TEDxNKUST年度大會團隊成員合照</span></div></div>
+      </div>
+
+      <div class="card deep">
+        <div class="card-top"><h3>台南砭砧石‧芳宅｜場地營運</h3><span class="period">2026/01 – 2026/06</span></div>
+        <div class="scope">與夥伴兩人共同扛下場域營運重整，對台南市文化局與館舍所有者負責，是實質專案總管理者</div>
+        <div class="body-text">接手時前團隊管理經驗不足、場域狀態混亂，前期一個月內獨立完成屋況盤點、品牌現況檢視與社群體質診斷三項工作，重新建立場域管理規範與標準作業流程，讓夥伴與工讀人力有明確可依循的分工方式；中期主導招商洽談、修繕工程協調與品牌視覺規劃；四、五月與台南市文化局合辦「運河百年紀念展」，一手包辦標案文案撰寫、系列活動總管理、現場人力調度、經費核銷與結案報告，是對文化局與館舍所有者負責的實質專案總管理者，也是目前累積管理年資中規模最大的一次獨立統籌經驗。</div>
+        <div class="result"><span class="tag">成果</span>零預算下加辦市集、邀約 KOL，達成社群曝光 <strong>30 萬人次</strong>；展期累積 <strong>12,784 人次</strong>到訪，創芳宅開館以來最高單檔人流。芳宅本身同期獲頒金點設計獎年度最佳設計獎、La Vie「台灣創意力100」創意場域獎、Shopping Design BEST100三項肯定。</div>
+        <div class="card-photo"><div class="frame"><img src="images/photo3.jpg" alt="運河百年南管工作坊 紀錄照"></div><div class="cap"><span>FIG. 02</span><span>運河百年南管工作坊 紀錄照</span></div></div>
+      </div>
+
+      <div class="card deep">
+        <div class="card-top"><h3>大港經典升級提案競賽</h3><span class="period">2025</span></div>
+        <div class="scope">代表途點文創工作室參賽，於 4 人團隊中擔任內容統籌與對外窗口，對接廠商（翰岡國際）與主辦方</div>
+        <div class="body-text">在4人團隊中擔任內容統籌與對外窗口，獨立負責市場調查、消費者輪廓分析與競品定位研究，並協調團隊內部分工與時程；主導品牌故事三階段重新梳理——從初賽「CRISPURE」的國際極簡定位，到複賽轉向「脆市仔」的台灣市場文化敘事，再到決賽提出「脆市仔（日韓市場）＋一口灶（台灣市場）」雙品牌雙市場策略，並直接對接廠商翰岡國際與主辦方，協調簡報內容、視覺呈現與比賽時程安排，也是首次以工作室名義代表對外參賽的完整經驗。</div>
+        <div class="result"><span class="tag">成果</span>入圍決賽 <strong>11強</strong>，獲評審佳作肯定。</div>
+        <div class="card-photo compact"><div class="frame"><img src="images/photo4.jpg" alt="大港經典升級頒獎典禮"></div><div class="cap"><span>FIG. 03</span><span>大港經典升級 頒獎現場</span></div></div>
+      </div>
+
+      <div class="tier-label">其他策展經歷</div>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>2024 TEDxTainan｜共同策展人</h3><div class="scope">與 5 人核心策展團隊共同主導年度方向；TEDxTainan Live 子專案帶領 24 人執行團隊</div></div><span class="period">2023/12 – 2025/01</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          年度主題「Visionary 未來性」聚焦古都新生、循環永續與科技創新；策劃限定年會 RPG 體驗《自願被取代的人類》；<strong>代表 TEDxTainan 參與 2024 台灣文化博覽會藍晒圖展區</strong>，設計結合扭蛋機制與議題故事卡的「議題×角色：扭轉行動」互動攤位；統籌「TEDxTainan Live 2024《The Brave and The Brilliant》」，負責規劃執行、異業合作洽談、講者培訓與 TED 影片字幕轉譯，為 TEDxTainan 首次嘗試 Live 播映形式。
+          <div class="result"><span class="tag">成果</span>RPG 展區 74 位參與者、完成率 91.7%；文博會攤位成功轉化科技與社會議題為公眾互動體驗；Live 活動報名 98 人、FB 總曝光 34,351 人次，並獨力投稿 2024 YSP 希望大會，獲入圍獎。</div>
+          <div class="card-photo compact"><div class="frame"><img src="images/photo5.jpg" alt="台灣文博會藍晒圖展區攤位"></div><div class="cap"><span>FIG. 04</span><span>2024台灣文博會 藍晒圖展區</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>2023 TEDxAnping｜共同策展人</h3><div class="scope">擔任年會外展策展人，統籌外展呈現形式與互動體驗設計</div></div><span class="period">2023/03 – 2023/12</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          擔任年會外展策展人，以回收啤酒籃為基礎模組，設計並實際搭建一套可重複組裝的永續展架系統，作為當年所有講者體驗設計的共通展示載體，兼顧環保理念、成本控制與現場施工可行性；其中針對「台南聲音地景」講題，額外規劃 TEDx 在台南首次的講者主題體驗活動，設計 3m×3m×3m 沉浸式聲音裝置，從概念發想到現場搭建全程參與——是當屆多位講者各自體驗設計中較為特殊、被特別提出討論的一項，是外展統籌角色下的其中一環，而非唯一負責項目。
+          <div class="result"><span class="tag">成果</span>成功將抽象聲音議題轉化為具體可感知的互動體驗，為後續獨立統籌 TEDxTainan、TEDxNKUST 奠定基礎。</div>
+          <div class="card-photo compact"><div class="frame"><img src="images/photo6.jpg" alt="TEDxAnping 回收啤酒籃展架"></div><div class="cap"><span>FIG. 05</span><span>TEDxAnping 外展啤酒籃展架系統</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>1935郵便局—打開哈瑪星</h3><div class="scope">獨立作業提出核心展覽概念並獲團隊採用</div></div><span class="period">碩士班專案｜2024/12</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          延伸文化部「再造歷史現場」計畫，獨立提出「皮箱移動式展覽」核心概念，將在地史料與耆老口述資料轉譯為可攜式展件與街區敘事路線，設計兩條動線供參與者實際走讀哈瑪星街區，並自行協調史料授權與展件借用事宜；活動當天擔任現場總指揮，一人獨立帶領在職專班學員跑完兩日四場次完整流程，涵蓋場地佈置、動線引導、時間掌控與突發狀況排除，確保每場活動品質一致，此案也是我首次完全獨立提案、獨立執行、獨立收尾的完整策展經驗。
+          <div class="result"><span class="tag">成果</span>概念成為活動核心機制，兩條路線於兩日四場次順利執行，累計 <strong>186 人</strong>報名參與。</div>
+          <div class="card-photo compact"><div class="frame"><img src="images/photo7.jpg" alt="打開哈瑪星走讀活動"></div><div class="cap"><span>FIG. 06</span><span>1935郵便局—打開哈瑪星 街區走讀</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>蘭陽博物館解謎遊戲</h3><div class="scope">實境遊戲設計工作坊個別站點負責人，帶領 4 人團隊</div></div><span class="period">2025</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          參與教育部青年發展署合作之「海洋街角館」計畫，在4人團隊中擔任「這浬咖啡文創所」個別站點負責人，獨立完成場域實地踏查、店家溝通串聯、劇情發想與關卡機制設計，最終產出一套完整解謎劇本與五道實體關卡；過程中需兼顧劇情合理性與店家實際營運限制，反覆調整關卡難度與遊戲節奏，並協助測試整體遊戲流程與難度平衡，確保與其他站點內容銜接順暢、風格一致，也讓我更熟悉如何在既有店家營運限制下設計互動內容，同時兼顧遊戲節奏與難度曲線。
+          <div class="result"><span class="tag">成果</span>作品納入《海洋傳說：守護神的呼喚》正式遊戲內容，串聯地方文化與海洋教育推廣。</div>
+          <div class="card-photo compact"><div class="frame"><img src="images/photo8.jpg" alt="蘭陽博物館解謎遊戲互動"></div><div class="cap"><span>FIG. 07</span><span>《海洋傳說：守護神的呼喚》現場互動</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>國立高雄大學牧響祭｜活動顧問</h3><div class="scope">為 36 人跨校團隊提供全方位建議，並主動規劃培訓體系</div></div><span class="period">2023/12 – 2024/10</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          為36人跨校團隊提供全方位顧問建議，範疇涵蓋活動企劃、行銷操作、風險管理與跨部門協作，並固定與總召及核心幹部開會檢視進度；主動規劃並安排3-4場培訓課程，以自身TEDx策展經驗，指導核心團隊如何撰寫贊助提案、開發並邀約講者、以及執行小型講座活動，協助團隊建立可延續的內部培訓機制與標準流程，而非僅止於單次諮詢或臨時救火，也讓我練習如何在非正式職權下，仍取得跨校團隊的信任並落實建議，累積跨組織溝通的實戰經驗。
+          <div class="result"><span class="tag">成果</span>雖因總召中途退出未能實際辦成音樂祭，年度檔期內兩場講座工作坊順利執行；團隊 FlyingV 募資達標 15 萬元，IG 一度衝上 2,000+ 粉絲，印證推廣策略確實奏效。</div>
+          <div class="card-photo"><div class="frame"><img src="images/photo9.jpg" alt="牧響祭音樂創作營活動紀錄照"></div><div class="cap"><span>FIG. 13</span><span>牧響祭音樂創作營 活動紀錄照</span></div></div>
+        </div>
+      </details>
+
+      <div class="tier-label">其他經歷</div>
+      <div class="brief-line"><div><strong>教育部苗圃計畫</strong>｜助教<div class="role">獨立作業，協助課程規劃、場域考察與工作坊執行（MIT Design Thinking）</div></div><span class="period">2021/03 – 2022/08</span></div>
+
+    </div>
+
+    <!-- ===== MARKETING TRACK ===== -->
+    <div data-copy="marketing-exp" hidden>
+
+      <div class="tier-label">重點案例</div>
+
+      <div class="card deep">
+        <div class="card-top"><h3>台南砭砧石‧芳宅｜場地營運</h3><span class="period">2026/01 – 2026/06</span></div>
+        <div class="scope">主導「運河百年紀念展」對外行銷溝通與社群操作，同時是與文化局對接的窗口</div>
+        <div class="body-text">主導「運河百年紀念展」對外行銷溝通與社群操作，同時是與台南市文化局對接的窗口，負責彙整活動成效回報局處；面對展覽本身預算有限、內容規劃空間不大的限制，主動加辦「厝裡市集」延伸現場體驗、邀約在地KOL到訪拍攝、操作IG限時動態互動投票，並串聯多平台輪番推播擴大聲量，將原先單純的靜態展覽，轉化為具備話題延續性、能持續帶動人流的系列社群行銷活動，也讓我更熟悉如何在低預算條件下規劃分階段的社群傳播節奏與聲量堆疊方式。</div>
+        <div class="result"><span class="tag">成果</span>零行銷預算下達成社群曝光 <strong>30萬人次</strong>；展期累積 <strong>12,784人次</strong>到訪，創芳宅開館以來最高單檔人流。</div>
+        <div class="card-photo"><div class="frame"><img src="images/photo10.jpg" alt="芳宅音樂會 現場盛況"></div><div class="cap"><span>FIG. 08</span><span>芳宅音樂會 現場盛況</span></div></div>
+      </div>
+
+      <div class="card deep">
+        <div class="card-top"><h3>小石PAPA走 聖誕FUN輕鬆</h3><span class="period">創新設計學院聖誕活動｜碩士班期間</span></div>
+        <div class="scope">7 人跨系所團隊中負責 IG 濾鏡關卡製作與社群行銷推廣</div>
+        <div class="body-text">於7人跨系所團隊中負責IG濾鏡關卡製作與社群行銷推廣，設計「濾鏡遊戲IG俗頭跳跳」等5個闖關體驗，結合養寵物石頭的趣味主題引導參與者互動並自發拍照分享；同步搭配Dcard雙視角發文操作話題討論、IG兩波抽獎活動與限時動態互動，並製作實體海報進行校園現場宣傳，串聯線上線下雙軌傳播，在零預算條件下擴大活動能見度與參與意願，也是我首次獨立負責一場活動從企劃發想到現場執行的完整社群行銷流程，從發想到執行一手包辦。</div>
+        <div class="result"><span class="tag">成果</span>兩校區合計 406 人參與，IG 總瀏覽達 <strong>30,000+</strong>，現場轉換率 60.6%，濾鏡使用成長 166%，追蹤人數成長 <strong>+2,975%</strong>，全程零行銷預算。</div>
+        <div class="card-photo"><div class="frame"><img src="images/photo11.jpg" alt="參與者製作寵物石頭作品"></div><div class="cap"><span>FIG. 09</span><span>參與者製作並踴躍分享的寵物石頭作品</span></div></div>
+      </div>
+
+      <div class="card deep">
+        <div class="card-top"><h3>TEDxTainan Live 2024</h3><span class="period">2024</span></div>
+        <div class="scope">統籌 24 人執行團隊，擔任活動總策展人，負責整體社群操作與對外行銷</div>
+        <div class="body-text">統籌24人執行團隊，擔任活動總策展人，負責整體社群操作與對外行銷，同步掌控時程與跨組溝通；主導《The Brave and The Brilliant》社群溝通策略，聚焦性別平等、家庭溝通、偏見釋懷三大議題，規劃講者培訓與TED影片字幕轉譯進度；活動結束後完成完整成效數據彙整、簡報整理與投稿文件撰寫，獨力代表團隊投稿2024 YSP希望大會並獲入圍肯定，也熟悉了如何將活動成效轉化為具說服力的投稿文件。</div>
+        <div class="result"><span class="tag">成果</span>報名 98 人、參與 64 人，滿意度 9.1/10；FB 總曝光 <strong>34,351人次</strong>、IG 總曝光 2,194 人次；並獨力投稿 2024 YSP 希望大會，獲入圍獎。</div>
+        <div class="card-photo compact"><div class="frame"><img src="images/photo12.jpg" alt="TEDxTainan Live 2024 現場"></div><div class="cap"><span>FIG. 10</span><span>TEDxTainan Live 2024 現場</span></div></div>
+      </div>
+
+      <div class="tier-label">其他行銷／公關經歷</div>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>鯤寶共享文旅｜行銷組組長</h3><div class="scope">帶領 4 人行銷團隊，負責品牌開幕造勢與主題式體驗企劃</div></div><span class="period">2024/01 – 2024/06</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          帶領4人行銷團隊，負責品牌開幕造勢與主題式體驗企劃，同步統籌團隊內部分工與對外聯繫窗口；開幕式邀請台南觀旅局長、社造協會理事長、動腦雜誌創辦人現身站台增加曝光；以「不同房型代表台灣不同時代」為核心主軸，發展住宿結合密室逃脫關卡的體驗式住宿方案、設計對應紀念品，並主動洽談促成多項異業合作，協助品牌在開幕初期快速建立差異化市場識別與話題度，也累積了從零開始建立品牌初期識別的實戰經驗，也熟悉異業合作的洽談節奏。
+          <div class="result"><span class="tag">成果</span>成功建立差異化品牌識別，社群粉絲數在你離職時成長至約 453 人。</div>
+          <div class="card-photo"><div class="frame"><img src="images/photo13.jpg" alt="鯤寶共享文旅房型照片"></div><div class="cap"><span>FIG. 11</span><span>鯤寶共享文旅 房型實景</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>途點文創工作室｜負責人</h3><div class="scope">獨立承接品牌企劃、內容行銷、政府補助輔導與活動企劃案</div></div><span class="period">2023/09 – 現在</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          獨立承接品牌企劃、內容行銷、政府補助輔導與活動企劃案，為Molido莫里朵家具撰寫多篇SEO內容行銷文章，協助提升自然搜尋曝光；輔導百媚Spa莊園申請「商業服務業智慧減碳補助計畫」送案，協助整理計畫書內容與佐證資料；承接台南市政府、立委服務處協辦之「中山國中校友會—重返初中」活動企劃案，帶領3人設計小組完成場地規劃、回憶展覽區與節能減碳宣導區設計、以及互動關卡機制開發；並代表工作室組隊參與大港經典升級競賽。
+          <div class="result"><span class="tag">成果</span>中山國中案順利執行並獲活動主辦單位肯定；大港經典升級入圍決賽 11 強，獲評審佳作。</div>
+          <div class="card-photo"><div class="frame"><img src="images/photo14.jpg" alt="大港經典升級2025決賽團隊合影"></div><div class="cap"><span>FIG. 12</span><span>大港經典升級2025決賽 團隊合影</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>國立高雄大學牧響祭｜活動顧問</h3><div class="scope">為 36 人跨校團隊提供社群操作與贊助洽談指導</div></div><span class="period">2023/12 – 2024/10</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          為36人跨校團隊提供社群操作與贊助洽談指導，以自身TEDx策展經驗，指導核心團隊如何撰寫贊助提案、盤點潛在贊助對象並開發、邀約合適講者；同時教授IG濾鏡製作技巧、短影音拍攝方式與現場地推方法，協助團隊在有限資源下自行操作社群宣傳，並定期檢視成效數據調整操作方向，而非仰賴外部行銷資源或一次性顧問建議，過程中也練習如何將自己在TEDx累積的操作方法，轉譯成其他團隊也能複製使用的具體步驟，強化自己的教學與引導能力。
+          <div class="result"><span class="tag">成果</span>FlyingV 募資達標 15 萬元，IG 一度衝上 2,000+ 粉絲，證明推廣操作面確實成功。</div>
+          <div class="card-photo"><div class="frame"><img src="images/photo15.jpg" alt="牧響祭音樂座談會工作人員紀錄照"></div><div class="cap"><span>FIG. 14</span><span>牧響祭音樂座談會 工作人員紀錄照</span></div></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <div class="summary-row"><div><h3>2024 TEDxTainan｜共同策展人（行銷／公關角度）</h3><div class="scope">於 5 人核心團隊中負責異業合作洽談與跨單位溝通</div></div><span class="period">2023/12 – 2025/01</span></div>
+          <span class="expand-indicator"></span>
+        </summary>
+        <div class="details-inner body-text">
+          於5人核心策展團隊中負責異業合作洽談與跨單位溝通，與桌遊工作室合作設計限定年會RPG劇本殺體驗，並負責文博會藍晒圖展區攤位的合作單位協調與物料需求確認；同時統籌TEDxTainan Live子專案24人執行團隊之對外聯繫窗口，協調講者培訓時程與異業合作洽談進度，確保多頭專案之間的溝通一致，避免資訊落差，也是我在跨組織溝通與時程管理能力上，累積最多實戰經驗的一次跨組織協調分工，也練習了如何拿捏溝通分寸。
+          <div class="result"><span class="tag">成果</span>促成 TEDxTainan 首次 TED Live 播映形式，並代表團隊參與台灣文博會展區合作。</div>
+          <div class="card-photo"><div class="frame"><img src="images/photo16.jpg" alt="TEDxTainan年度大會RPG關卡道具照"></div><div class="cap"><span>FIG. 15</span><span>TEDxTainan年度大會 RPG關卡道具照</span></div></div>
+        </div>
+      </details>
+
+      <div class="tier-label">其他經歷</div>
+      <div class="brief-line"><div><strong>Mulligan 莫里根高球俱樂部</strong>｜途點文創工作室行銷顧問案<div class="role">品牌基礎建置（價格表、會員辦法、教練方案、社群）＋模擬器設備裝設，除LOGO外幾乎全數建置</div></div><span class="period">2025/05 – 2025/10</span></div>
+
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="num">§02</span><h2>競賽紀錄</h2></div>
+    <div class="brief-line"><div><strong>大港經典升級競賽</strong>｜佳作</div><span class="period">2025</span></div>
+    <div class="brief-line"><div><strong>客家委員會《來去客庄寮》短影音徵件</strong>｜佳作</div><span class="period">2025</span></div>
+    <div class="brief-line"><div><strong>和平設計師服務計畫南區評選</strong>｜入圍獎</div><span class="period">2024</span></div>
+    <div class="brief-line"><div><strong>勞動部5G物聯網數位行銷人才培訓營</strong>｜團體提案第一名<div class="role">5人團隊作業</div></div><span class="period">2023</span></div>
+    <div class="brief-line"><div><strong>兒童玩具與孕嬰童用品創意設計競賽</strong>｜入圍獎</div><span class="period">2021</span></div>
+    <div class="brief-line"><div><strong>創新創業中心產學案—台灣之美</strong>｜共同專利</div><span class="period">110學年</span></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="num">§03</span><h2>可遷移能力</h2></div>
+    <p class="block-sub">三段早期、低相關性的工作經驗，濃縮呈現核心可遷移能力。</p>
+    <div class="skill-grid">
+      <div class="skill-card"><h4>燒年狼串烤 Young BBQ</h4><p>23人合夥創業經驗，雖因股東意見分歧退資，仍實際參與活動企劃建議——早期創業治理與企劃初體驗。</p></div>
+      <div class="skill-card"><h4>富胖達｜外送員</h4><p>第一線觀察外送平台商業模式與消費行為，包含純外送型態店家的營運邏輯，培養市場觀察與換位思考。</p></div>
+      <div class="skill-card"><h4>今天吃什麼｜兼職業務</h4><p>疫情期間協助商家完成政府紓困登記，並輔導商家運用平台部落客功能強化行銷曝光。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h4>學歷</h4>國立高雄科技大學 文化創意產業研究所（休學中）<br>國立高雄科技大學 行銷與流通管理系（畢業）<br>國立台南高級工業職業學校 機械科（畢業）</div>
+      <div><h4>使用工具</h4>AutoCAD・CapCut・DaVinci Resolve・PowerPoint・Word・Excel・PDF・Canva・ChatGPT・Claude・NotebookLM・Coze</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const body = document.body;
+  const stampBtn = document.getElementById('stampBtn');
+  let track = 'curation';
+
+  function render(){
+    body.setAttribute('data-track', track);
+    stampBtn.innerHTML = track === 'curation' ? '策展<br>企劃<small>CURATION</small>' : '行銷<br>公關<small>MARKETING</small>';
+    document.querySelectorAll('[data-copy]').forEach(el => {
+      const key = el.getAttribute('data-copy');
+      el.hidden = !key.startsWith(track);
+    });
+  }
+  stampBtn.addEventListener('click', () => {
+    track = track === 'curation' ? 'marketing' : 'curation';
+    render();
+    stampBtn.classList.add('discovered');
+  });
+  render();
+</script>
+
+</body>
+</html>
